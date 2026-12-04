@@ -1,0 +1,32 @@
+{
+  "name": "codemesh-frontend-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "monaco-editor": "0.58.0",
+    "antd": "6.7.2",
+    "@monaco-editor/react": "4.7.0",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@types/node": "22.19.0",
+    "typescript": "5.9.3",
+    "tsx": "4.23.15",
+    "vite": "8.4.1",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

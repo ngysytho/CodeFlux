@@ -1,0 +1,59 @@
+server:
+  port: ${GATEWAY_PORT:8081}
+spring:
+  application:
+    name: codemesh-collaboration-gateway
+  main:
+    web-application-type: reactive
+  codec:
+    max-in-memory-size: 1MB
+  datasource:
+    url: ${GATEWAY_DB_URL:jdbc:postgresql://localhost:5432/codemesh}
+    username: ${GATEWAY_DB_USER:codemesh_gateway_user}
+    password: ${GATEWAY_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 4
+      connection-timeout: 3000
+      connection-init-sql: "SET statement_timeout = '5s'"
+  flyway:
+    enabled: false # The MVC backend exclusively owns schema migrations.
+  sql:
+    init:
+      mode: never
+management:
+  health:
+    db:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: never
+gateway:
+  public-key: ${JWT_PUBLIC_KEY:file:../secrets/jwt-public.pem}
+  issuer: ${JWT_ISSUER:codemesh}
+  audience: ${JWT_AUDIENCE:codemesh-api}
+  allowed-origins: ${GATEWAY_ALLOWED_ORIGINS:http://localhost:5173}
+  service-token: ${GATEWAY_SERVICE_TOKEN:}
+  private-host: ${GATEWAY_PRIVATE_HOST:127.0.0.1}
+  private-port: ${GATEWAY_PRIVATE_PORT:8082}
+  production: ${GATEWAY_PRODUCTION:false}
+  max-sessions: 1000
+  max-unauthenticated: 100
+  max-rooms: 256
+  max-subscriptions: 3
+  max-editors: 20
+  max-frame-bytes: 65536
+  max-outbound-bytes: 1048576
+  max-atoms: 30000
+  max-tombstones: 25000
+  max-text-bytes: 262144
+  max-state-bytes: 8388608
+  max-ops: 256
+  max-restore-ops: 8192
+  max-log-batches: 10000
+  db-threads: 4
+  db-queue: 128
+  backfill: ${GATEWAY_BACKFILL:false}

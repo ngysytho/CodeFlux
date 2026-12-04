@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: codemesh-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/codemesh}
+    username: ${DB_USER:codemesh}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    clean-disabled: true
+  sql:
+    init:
+      mode: never
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-numbers-for-enums: true
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+codemesh:
+  jwt:
+    private-key: ${JWT_PRIVATE_KEY:file:./secrets/jwt-private.pem}
+    public-key: ${JWT_PUBLIC_KEY:file:./secrets/jwt-public.pem}
+    issuer: ${JWT_ISSUER:codemesh}
+    audience: ${JWT_AUDIENCE:codemesh-api}
+    ttl-seconds: 1800
+  gateway:
+    url: ${GATEWAY_PRIVATE_URL:http://127.0.0.1:8082}
+    service-token: ${GATEWAY_SERVICE_TOKEN:}
+  auth:
+    requests-per-minute: ${AUTH_REQUESTS_PER_MINUTE:20}
+springdoc:
+  swagger-ui:
+    persist-authorization: false

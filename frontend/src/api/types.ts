@@ -1,0 +1,13 @@
+export type Role='OWNER'|'EDITOR'|'VIEWER';
+export interface Profile{id:string;username:string;email:string;createdAt:string}
+export interface Token{accessToken:string;tokenType:string;expiresIn:number}
+export interface Page<T>{content:T[];page:number;size:number;totalElements:number;totalPages:number}
+export interface Workspace{id:string;name:string;description:string|null;status:'ACTIVE'|'ARCHIVED';createdBy:string;createdAt:string;updatedAt:string}
+export interface Member{userId:string;role:Role;joinedAt:string}
+export interface WorkspaceFile{id:string;workspaceId:string;parentId:string|null;name:string;type:'FILE'|'FOLDER';language:string|null;assignedTo:string|null;createdAt:string;updatedAt:string}
+export interface FileWrite{name:string;parentId:string|null;language:string|null;assignedTo:string|null}
+export type TaskStatus='TODO'|'IN_PROGRESS'|'DONE';
+export interface Task{id:string;workspaceId:string;title:string;description:string|null;assignedTo:string|null;status:TaskStatus;createdBy:string;createdAt:string;updatedAt:string;fileIds:string[]}
+export interface TaskWrite{title:string;description:string|null;assignedTo:string|null;status:TaskStatus;fileIds:string[]}
+export interface Snapshot{id:string;fileId:string;revision:number|string;content:string;label:string;createdBy:string;createdAt:string}
+export const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

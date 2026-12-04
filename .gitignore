@@ -1,0 +1,9 @@
+.env
+secrets/
+**/target/
+.idea/
+*.iml
+.DS_Store
+**/.mvn/wrapper/maven-wrapper.jar
+**/node_modules/
+**/dist/
